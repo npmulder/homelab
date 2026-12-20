@@ -51,8 +51,13 @@ spec:
         externalTrafficPolicy: Local
         ports:
           http:
+            primary: true
             appProtocol: kubernetes.io/ws
             port: 8123
+          # HA-MCP server (in-process integration), LAN-only via the LoadBalancer IP.
+          # Not added to the route, so it is never exposed through envoy-external.
+          mcp:
+            port: 9584
     route:
       app:
         annotations:

@@ -37,6 +37,11 @@ spec:
               limits:
                 memory: 2Gi
     defaultPodOptions:
+      # Host networking so HA's mDNS/Bonjour announcements reach the LAN:
+      # needed for the HomeKit Bridge (Apple Home) to discover and pair with HA.
+      # Safe with the controller's Recreate strategy (no port clash on rollout).
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000

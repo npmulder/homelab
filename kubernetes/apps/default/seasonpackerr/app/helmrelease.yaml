@@ -35,7 +35,7 @@ spec:
               SEASONPACKARR__CLIENTS_DEFAULT_IMPORT_CATEGORY: sonarr
               SEASONPACKARR__CLIENTS_DEFAULT_IMPORT_TAGS: seasonpackarr
               # With DISABLE_CONFIG_FILE, v1 keeps its SQLite database under
-              # $XDG_DATA_HOME. It holds Prowlarr discovery state only.
+              # XDG_DATA_HOME. It holds Prowlarr discovery state only.
               XDG_DATA_HOME: /config
             probes:
               liveness:

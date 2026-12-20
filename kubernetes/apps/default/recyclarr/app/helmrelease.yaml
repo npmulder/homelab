@@ -44,7 +44,9 @@ spec:
               requests:
                 cpu: 10m
               limits:
-                memory: 128Mi
+                # v9 runs an in-process server even for a one-shot sync;
+                # 128Mi was OOMKilled within seconds.
+                memory: 512Mi
         pod:
           restartPolicy: Never
     defaultPodOptions:

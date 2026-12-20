@@ -30,8 +30,12 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+            # v9 images start the server by default; a one-shot CronJob run
+            # has to call the CLI explicitly.
             args:
+              - recyclarr
               - sync
+              - --log
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

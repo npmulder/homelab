@@ -25,11 +25,18 @@ spec:
               SEASONPACKARR__LOG_LEVEL: INFO
               SEASONPACKARR__SMART_MODE: true
               SEASONPACKARR__SMART_MODE_THRESHOLD: 0.75
-              SEASONPACKARR__PARSE_TORRENT_FILE: true
               SEASONPACKARR__FUZZY_MATCHING_SKIP_REPACK_COMPARE: true
               SEASONPACKARR__CLIENTS_DEFAULT_HOST: qbittorrent.default.svc.cluster.local
               SEASONPACKARR__CLIENTS_DEFAULT_PORT: 80
-              SEASONPACKARR__CLIENTS_DEFAULT_PREIMPORTPATH: /media/Downloads/qbittorrent/complete/sonarr
+              # v1 adds the season pack to qBittorrent itself, so the save
+              # path, category and tag the old autobrr action set live here.
+              # The folder must exist or v1 refuses to start.
+              SEASONPACKARR__CLIENTS_DEFAULT_IMPORT_SAVE_PATH: /media/Downloads/qbittorrent/complete/sonarr
+              SEASONPACKARR__CLIENTS_DEFAULT_IMPORT_CATEGORY: sonarr
+              SEASONPACKARR__CLIENTS_DEFAULT_IMPORT_TAGS: seasonpackarr
+              # With DISABLE_CONFIG_FILE, v1 keeps its SQLite database under
+              # $XDG_DATA_HOME. It holds Prowlarr discovery state only.
+              XDG_DATA_HOME: /config
             probes:
               liveness:
                 enabled: true
@@ -74,6 +81,8 @@ spec:
           http:
             port: *port
     persistence:
+      config:
+        type: emptyDir
       media:
         type: nfs
         server: 10.20.0.15
